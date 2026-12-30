@@ -1,0 +1,34 @@
+# problem : leetgpu/03-matrix-transpose
+# date    : 2026-11-17（建立 repo 之前的量測，從對話紀錄整理）
+# commit  : pre-repo（程式碼與目前的 v1.cu、v2.cu、v3.cu 相同）
+# gpu     : NVIDIA GeForce RTX 4090（lab）
+
+========== v1 ==========
+GPU: NVIDIA GeForce RTX 4090 | rows = 7000, cols = 6000 | spec = 1008 GB/s | solution = transpose_v1.cu
+correctness: PASS
+
+copy kernel (practical ceiling):    364.4 us      922 GB/s  (91.5% of spec)
+solution                       :   1207.0 us      278 GB/s
+  vs practical ceiling         : 30.2%
+  vs spec                      : 27.6%
+  t_min (spec)                 : 333.3 us
+
+========== v2 ==========
+GPU: NVIDIA GeForce RTX 4090 | rows = 7000, cols = 6000 | spec = 1008 GB/s | solution = transpose_v2.cu
+correctness: PASS
+
+copy kernel (practical ceiling):    364.4 us      922 GB/s  (91.5% of spec)
+solution                       :    400.4 us      839 GB/s
+  vs practical ceiling         : 91.0%
+  vs spec                      : 83.3%
+  t_min (spec)                 : 333.3 us
+
+========== v3 ==========
+GPU: NVIDIA GeForce RTX 4090 | rows = 7000, cols = 6000 | spec = 1008 GB/s | solution = transpose_v3.cu
+correctness: PASS
+
+copy kernel (practical ceiling):    364.2 us      923 GB/s  (91.5% of spec)
+solution                       :    400.4 us      839 GB/s
+  vs practical ceiling         : 91.0%
+  vs spec                      : 83.3%
+  t_min (spec)                 : 333.3 us

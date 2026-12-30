@@ -1,0 +1,32 @@
+# problem : leetgpu/02-relu
+# date    : 2026-11-16（建立 repo 之前的量測，從對話紀錄整理）
+# commit  : pre-repo（程式碼與目前的 v1.cu、v2.cu、v3.cu 相同）
+# gpu     : NVIDIA GeForce RTX 4090（lab）
+# note    : 原始貼上時 v1 那段缺了開頭的 GPU／correctness 行，數字本身完整
+
+========== v1 ==========
+copy kernel (practical ceiling):    218.1 us      917 GB/s  (91.0% of spec)
+solution                       :    220.9 us      906 GB/s
+  vs practical ceiling         : 98.8%
+  vs spec                      : 89.8%
+  t_min (spec)                 : 198.4 us
+
+========== v2 ==========
+GPU: NVIDIA GeForce RTX 4090 | N = 25000000 | spec = 1008 GB/s | solution = relu_v2.cu
+correctness: PASS
+
+copy kernel (practical ceiling):    218.1 us      917 GB/s  (91.0% of spec)
+solution                       :    221.3 us      904 GB/s
+  vs practical ceiling         : 98.5%
+  vs spec                      : 89.6%
+  t_min (spec)                 : 198.4 us
+
+========== v3 ==========
+GPU: NVIDIA GeForce RTX 4090 | N = 25000000 | spec = 1008 GB/s | solution = relu_v3.cu
+correctness: PASS
+
+copy kernel (practical ceiling):    218.2 us      916 GB/s  (90.9% of spec)
+solution                       :    226.3 us      884 GB/s
+  vs practical ceiling         : 96.5%
+  vs spec                      : 87.7%
+  t_min (spec)                 : 198.4 us

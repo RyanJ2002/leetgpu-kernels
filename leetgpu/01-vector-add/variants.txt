@@ -1,0 +1,5 @@
+# 名稱     檔案   額外 nvcc 參數
+v1         v1.cu
+v2         v2.cu
+v3_512     v2.cu  -DTHREADS=512
+v3_1024    v2.cu  -DTHREADS=1024

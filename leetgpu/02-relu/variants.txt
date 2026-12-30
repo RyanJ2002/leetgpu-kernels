@@ -1,0 +1,7 @@
+# 名稱       檔案   額外 nvcc 參數
+v1           v1.cu
+v2           v2.cu
+v3           v3.cu
+# 待驗證：wave 數對尾端效應的影響（README 的實驗 B、C）
+v3_bps6      v3.cu  -DBLOCKS_PER_SM=6
+v3_bps48     v3.cu  -DBLOCKS_PER_SM=48

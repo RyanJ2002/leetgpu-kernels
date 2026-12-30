@@ -1,0 +1,43 @@
+# problem : leetgpu/04-reduction
+# date    : 2026-11-19（建立 repo 之前的量測，從對話紀錄整理）
+# commit  : pre-repo（程式碼與目前的 v1.cu、v2.cu、v3.cu 相同）
+# gpu     : NVIDIA GeForce RTX 4090（lab）
+
+========== v1 ==========
+GPU: NVIDIA GeForce RTX 4090 | N = 4194304 | spec = 1008 GB/s | solution = reduce_v1.cu
+  N=4194304    got=-50901.9453 ref=-50901.2439 |err|=7.014e-01  err/sum|x|=3.35e-10  ok
+  N=100000000  got=3959420.5000 ref=3959350.1110 |err|=7.039e+01  err/sum|x|=1.41e-09  ok
+correctness: PASS
+
+copy kernel, N=25M (DRAM ceiling):    218.1 us      917 GB/s  (91.0% of spec)
+overhead floor (memset+empty+sync):      5.1 us
+solution, cold (L2 flushed)        :     37.9 us      443 GB/s  (48.3% of ceiling)
+  cold minus overhead floor        :     32.8 us      512 GB/s  (55.8% of ceiling)
+solution, hot (L2 resident)        :     29.7 us      565 GB/s
+t_min (spec)                       :     16.6 us
+
+========== v2 ==========
+GPU: NVIDIA GeForce RTX 4090 | N = 4194304 | spec = 1008 GB/s | solution = reduce_v2.cu
+  N=4194304    got=-50900.7617 ref=-50901.2439 |err|=4.821e-01  err/sum|x|=2.30e-10  ok
+  N=100000000  got=3959430.5000 ref=3959350.1110 |err|=8.039e+01  err/sum|x|=1.61e-09  ok
+correctness: PASS
+
+copy kernel, N=25M (DRAM ceiling):    217.9 us      918 GB/s  (91.0% of spec)
+overhead floor (memset+empty+sync):      5.2 us
+solution, cold (L2 flushed)        :     38.9 us      431 GB/s  (46.9% of ceiling)
+  cold minus overhead floor        :     33.8 us      496 GB/s  (54.1% of ceiling)
+solution, hot (L2 resident)        :     28.4 us      590 GB/s
+t_min (spec)                       :     16.6 us
+
+========== v3 ==========
+GPU: NVIDIA GeForce RTX 4090 | N = 4194304 | spec = 1008 GB/s | solution = reduce_v3.cu
+  N=4194304    got=-50901.4453 ref=-50901.2439 |err|=2.014e-01  err/sum|x|=9.61e-11  ok
+  N=100000000  got=3959343.2500 ref=3959350.1110 |err|=6.861e+00  err/sum|x|=1.37e-10  ok
+correctness: PASS
+
+copy kernel, N=25M (DRAM ceiling):    218.1 us      917 GB/s  (91.0% of spec)
+overhead floor (memset+empty+sync):      5.2 us
+solution, cold (L2 flushed)        :     33.5 us      500 GB/s  (54.5% of ceiling)
+  cold minus overhead floor        :     28.4 us      591 GB/s  (64.5% of ceiling)
+solution, hot (L2 resident)        :      9.9 us     1697 GB/s
+t_min (spec)                       :     16.6 us

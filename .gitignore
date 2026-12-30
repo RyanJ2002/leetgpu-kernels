@@ -1,0 +1,9 @@
+build/
+*.o
+*.ncu-rep
+*.nsys-rep
+.DS_Store
+
+# 週挑戰：當週結束前不公開解法（換題時間：週一 00:00 UTC = 台灣週一 08:00）
+# W53 於 2027-01-04 08:00（台灣）結束，之後刪掉下面這行再 commit
+leetgpu/weekly/w53-gqa-attention-backward/
